@@ -145,7 +145,6 @@
       <small>Código promocional</small>
       <div class="promo-row">
         <b id="promo-code">1w_14790</b>
-        <button class="btn btn-ghost" id="copy-btn" type="button">Copiar</button>
       </div>
     </div>
 
@@ -196,33 +195,5 @@
     <p>Página demonstrativa para fins de pesquisa acadêmica.</p>
   </footer>
 
-  <script>
-    const CONFIG = {
-      link: "https://r1jvui.life/?open=register&p=lg81",
-      promo: "1w_14790"
-    };
-
-    document.querySelectorAll("a.btn").forEach(a => a.href = CONFIG.link);
-    document.getElementById("1w_14790").textContent = CONFIG.promo;
-    document.getElementById("copy-btn").addEventListener("click", e => {
-      navigator.clipboard.writeText(CONFIG.promo);
-      e.target.textContent = "Copiado!";
-      setTimeout(() => e.target.textContent = "Copiar", 1500);
-    });
-
-    (function () {
-      let total = 24 * 3600 - 1;
-      const pad = n => String(n).padStart(2, "0");
-      const h = document.getElementById("h"),
-            m = document.getElementById("m"),
-            s = document.getElementById("s");
-      setInterval(() => {
-        total = total > 0 ? total - 1 : 24 * 3600 - 1;
-        h.textContent = pad(Math.floor(total / 3600));
-        m.textContent = pad(Math.floor(total % 3600 / 60));
-        s.textContent = pad(total % 60);
-      }, 1000);
-    })();
-  </script>
 </body>
 </html>
